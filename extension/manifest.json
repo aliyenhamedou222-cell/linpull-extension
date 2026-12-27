@@ -1,0 +1,39 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Linpull"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "i18n.js",
+        "shared.js",
+        "content.js"
+      ],
+      "matches": [
+        "https://github.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "A live chat room inside your GitHub repo, with messages pinned to exact lines of code.",
+  "host_permissions": [
+    "https://github.com/*",
+    "https://linpull.zoun.workers.dev/*"
+  ],
+  "manifest_version": 3,
+  "name": "Linpull",
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "identity"
+  ],
+  "version": "0.1.0",
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

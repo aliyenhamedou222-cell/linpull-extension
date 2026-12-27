@@ -1,0 +1,55 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Linpull"
+  },
+  "background": {
+    "scripts": [
+      "i18n.js",
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linpull@hamza.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "personallyIdentifyingInfo",
+          "personalCommunications",
+          "authenticationInfo"
+        ]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "i18n.js",
+        "shared.js",
+        "content.js"
+      ],
+      "matches": [
+        "https://github.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "A project room over GitHub, with messages linked to a code line. An opinion on this line now, from someone outside the repository, with no permissions.",
+  "host_permissions": [
+    "https://github.com/*",
+    "https://linpull.zoun.workers.dev/*"
+  ],
+  "manifest_version": 3,
+  "name": "Linpull",
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "identity"
+  ],
+  "version": "0.1.0",
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
+}

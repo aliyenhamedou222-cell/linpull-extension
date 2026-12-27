@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<title>Linpull</title>
+<style>
+  /* GitHub-native (design 1, chosen by Hamza 2026-12-20); icon is violet pull */
+  body{font-family:sans-serif;width:280px;padding:16px;margin:0;color:#e6edf3;background:#1e1033}
+  button{width:100%;padding:11px;font-size:16px;border:0;border-radius:8px;background:#8b5cf6;color:#fff;cursor:pointer;margin-top:10px}
+  button.secondary{background:#35215e;color:#e6edf3;border:1px solid #4c3480}
+  input{width:100%;padding:9px;box-sizing:border-box;border:1px solid #4c3480;border-radius:8px;direction:ltr;
+    background:#150a26;color:#e6edf3}
+  label{font-size:13px;color:#b8a9d9}
+  #status{font-size:15px;margin-bottom:6px}
+  .note{font-size:12px;color:#b8a9d9;line-height:1.6}
+  body{transition:opacity .35s ease,transform .35s ease}
+  body.lang-switching{opacity:.12;transform:translateY(6px)}
+  #lang{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;
+    border:1px solid #4c3480;background:#35215e;cursor:pointer;display:flex;align-items:center;
+    justify-content:center;padding:0;margin:0;transition:transform .45s ease,background .3s ease}
+  #lang:hover{background:#4c3480;transform:rotate(25deg)}
+  #lang svg{width:23px;height:23px}
+  @media (prefers-reduced-motion: reduce){body,#lang{transition:none}}
+</style>
+<body style="position:relative">
+  <button id="lang" aria-label="Language / اللغة" title="Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="#e6edf3" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M12 3v18"/><path d="M3 12h18"/><path d="M4.6 7.2c2.3 1.1 4.8 1.6 7.4 1.6s5.1-.5 7.4-1.6"/><path d="M4.6 16.8c2.3-1.1 4.8-1.6 7.4-1.6s5.1.5 7.4 1.6"/></svg></button>
+  <h2 style="margin:0 0 8px">Linpull</h2>
+  <div id="status"></div>
+  <button id="login"></button>
+  <button id="logout" class="secondary" style="display:none"></button>
+  <p class="note" id="identity-note"></p>
+  <p class="note" id="warning" style="background:rgba(139,92,246,.10);border:1px solid rgba(167,139,250,.35);border-radius:8px;padding:8px;color:#d8ccf5"></p>
+  <label id="server-label"></label>
+  <input id="server" placeholder="https://linpull.example.workers.dev">
+  <button id="save" class="secondary"></button>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
